@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe4">
+  <meta name="description" content="Find a warm cup of chai with the shortest reported wait near campus.">
+  <title>ChaiLine — Follow the warmth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#top" aria-label="ChaiLine home"><span class="brand-mark">चाय</span><span>ChaiLine</span></a><span class="campus"><span class="pulse"></span> North Campus <span aria-hidden="true">⌄</span></span><button class="avatar" aria-label="Your profile">S</button></header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">A little warmth, right on time</p><h1>Find your chai.<br><em>Skip the queue.</em></h1><p class="lede">A cold morning is better with chai in hand. See the latest wait reports from students near you, then help the next person with a quick update.</p><div class="hero-meta"><span>☀︎ &nbsp; 9°C outside</span><span>·</span><span>3 stalls nearby</span><span>·</span><span id="updated-at">Updated just now</span></div></div>
+      <div class="cup-scene" aria-label="Illustration of a warm cup of chai"><div class="steam steam-one"></div><div class="steam steam-two"></div><div class="cup"><div class="tea"></div><div class="cup-label">CHAI<br><small>BREAK</small></div></div><div class="saucer"></div><span class="scene-star star-one">✳</span><span class="scene-star star-two">✳</span><div class="scene-hill hill-one"></div><div class="scene-hill hill-two"></div></div>
+    </section>
+    <section class="dashboard-head"><div><p class="eyebrow">Your quick pick</p><h2>Warmth is a short walk away.</h2></div><div class="live-tag"><span class="pulse"></span> LIVE REPORTS</div></section>
+    <section class="recommendation" id="recommendation" aria-live="polite"></section>
+    <section class="stall-section"><div class="section-title"><div><p class="eyebrow">Around you · 5 min walk</p><h2>Today’s chai stops</h2></div><button id="refresh" class="quiet-button">↻ &nbsp;Refresh</button></div><div id="stall-list" class="stall-list"></div></section>
+    <section class="contribute"><div class="contribute-copy"><div class="contribute-icon">↗</div><div><h3>Already in line?</h3><p>Your one-tap check-in helps someone else stay warm. Reports disappear after 45 minutes.</p></div></div><button id="report-cta" class="primary-button">Update a queue <span>→</span></button></section>
+    <footer><span>Made for chilly campus mornings.</span><span>Queue reports are community estimates. Always check the stall before ordering.</span></footer>
+  </main>
+  <dialog id="report-dialog"><form method="dialog" id="report-form"><button class="close" aria-label="Close">×</button><p class="eyebrow">Help the next chai seeker</p><h2>How long is the wait?</h2><label for="stall-select">Choose a stall</label><select id="stall-select" required></select><div class="wait-options" role="group" aria-label="Estimated wait time"><button type="button" class="wait-option" data-wait="2">No queue <b>~2 min</b></button><button type="button" class="wait-option selected" data-wait="7">A few people <b>~7 min</b></button><button type="button" class="wait-option" data-wait="15">Long queue <b>~15 min</b></button></div><p class="privacy-note">No account, name, or location needed. This report expires in 45 minutes.</p><button class="primary-button submit-report" type="submit">Share my update <span>→</span></button></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script><script src="app.js" defer></script>
+</body>
+</html>

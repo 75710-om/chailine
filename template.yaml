@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: ChaiLine community queue reports API for a winter campus chai break.
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 8
+    MemorySize: 128
+    Environment:
+      Variables:
+        REPORTS_TABLE: !Ref ReportsTable
+Resources:
+  QueueApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Cors:
+        AllowOrigin: "'*'"
+        AllowHeaders: "'content-type,accept'"
+        AllowMethods: "'GET,POST,OPTIONS'"
+  QueueFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/
+      Handler: index.handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReportsTable
+      Events:
+        ListReports:
+          Type: Api
+          Properties:
+            RestApiId: !Ref QueueApi
+            Path: /reports
+            Method: get
+        PostReport:
+          Type: Api
+          Properties:
+            RestApiId: !Ref QueueApi
+            Path: /reports
+            Method: post
+  ReportsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: stallId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: stallId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+Outputs:
+  QueueApiUrl:
+    Description: Public URL for the ChaiLine queue reports API
+    Value: !Sub https://${QueueApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/prod

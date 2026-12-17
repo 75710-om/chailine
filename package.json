@@ -1,0 +1,10 @@
+{
+  "name": "chailine-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serverless queue reports API for ChaiLine",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.900.0",
+    "@aws-sdk/lib-dynamodb": "^3.900.0"
+  }
+}
